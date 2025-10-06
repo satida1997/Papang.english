@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tutor P’Franck English Quiz</title> 
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body {
+    font-family: 'Kanit', sans-serif;
+    background: linear-gradient(135deg, #fce4ec, #e1f5fe, #f3e5f5); /* Light Pink, Light Blue, Light Purple */
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    color: #555;
+    /* ✅ NEW: เพิ่ม padding-top เพื่อให้เนื้อหาไม่ถูก banner บัง */
+    padding-top: 80px; /* ควรมากกว่าความสูงของ banner เล็กน้อย */
+}
+
+/* ✅ NEW: สไตล์สำหรับ Banner ที่อยู่ด้านบนสุด */
+.fixed-banner {
+    position: fixed; /* ตรึงตำแหน่งไว้ */
+    top: 0; /* ชิดขอบบน */
+    left: 0; /* ชิดขอบซ้าย */
+    width: 100%; /* เต็มความกว้าง */
+    background: linear-gradient(90deg, #b3e5fc, #f8bbd0); /* Gradient สีพาสเทลสวยๆ */
+    color: #4A148C; /* สีม่วงเข้ม */
+    text-align: center;
+    padding: 15px 0;
+    font-size: 24px;
+    font-weight: 700;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* เงาด้านล่าง banner */
+    z-index: 1000; /* ให้ banner อยู่ด้านบนสุดขององค์ประกอบอื่นๆ */
+    border-bottom-left-radius: 20px; /* มุมโค้งมนด้านล่างซ้าย */
+    border-bottom-right-radius: 20px; /* มุมโค้งมนด้านล่างขวา */
+    letter-spacing: 1px; /* ระยะห่างตัวอักษร */
+}
+
+
+h1 {
+    text-align: center;
+    color: #885D95;
+    padding: 30px 20px 10px; /* ปรับ padding ด้านบนให้น้อยลง เพราะมี banner แล้ว */
+    margin-top: 0; /* ลบ margin-top เดิมออก */
+    font-weight: 600;
+    text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.7);
+}
+
+.header-image {
+    max-width: 250px;
+    height: auto;
+    display: block;
+    margin: 0 auto 20px auto;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.quiz-container {
+    max-width: 600px;
+    width: 90%;
+    background: #ffffff;
+    margin: 20px auto;
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08); 
+    border: 1px solid #f0f0f0;
+}
+
+.question-image-wrapper {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.question-image {
+    max-width: 80%;
+    height: auto;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.question-text {
+    font-weight: 600;
+    font-size: 20px;
+    color: #6A4C9C;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+
+.choices button {
+    width: 100%;
+    padding: 15px;
+    margin: 8px 0;
+    border: none;
+    border-radius: 12px;
+    background-color: #f0f4f8;
+    color: #7B7B7B;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    text-align: left;
+    font-size: 17px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+}
+
+.choices button:hover {
+    background-color: #DDEBF7;
+    color: #555;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+#result {
+    text-align: center;
+    font-size: 20px;
+    font-weight: 600;
+    margin-top: 20px;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+#score {
+    text-align: center;
+    font-size: 24px;
+    font-weight: 600;
+    margin-top: 20px;
+    padding: 18px 35px;
+    border-radius: 15px;
+    background-color: #E8F5E9;
+    color: #4CAF50;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    border: 1px solid #d4e7d7;
+}
+
+.choices button.correct {
+    background-color: #C8E6C9;
+    color: #388E3C;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(56, 142, 60, 0.2);
+}
+
+.choices button.wrong {
+    background-color: #FFCDD2;
+    color: #D32F2F;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(211, 47, 47, 0.2);
+}
+</style>
+</head>
+<body>
+
+<div class="fixed-banner">
+    Tutor P’Franck English Quiz
+</div>
+
+<h1>English Quiz: Self Introduction & Morning Routine N'Papang</h1>
+<div class="quiz-container" id="quiz-container"></div>
+<div id="result"></div>
+<div id="score"></div>
+
+<script>
+// ข้อมูลคำถาม: URL ของรูปภาพประกอบถูกไฮไลต์เพื่อให้คัดลอกง่าย
+const quizData = [
+  { question: "How are you?", choices: ["I’m fine, thank you. and you?", "I’m fine too, I just woke up", "I’m good, I feel a little sleepy", "I’m okay, just ate breakfast"], answer: "I’m fine, thank you. and you?", imageUrl: "** https://i.postimg.cc/fR55k2sX/image.jpg" },
+  { question: "What is your name?", choices: ["My name is Pariyagon Wongyat", "I am called Pariyagon, nice to meet you", "People call me Pariyagon Wongyat", "I’m Pariyagon Wongyat, and you?"], answer: "My name is Pariyagon Wongyat", imageUrl: "** https://i.postimg.cc/fR55k2sX/image.jpg" },
+  { question: "Nice to meet you.", choices: ["Nice to meet you too", "Nice meeting you, how are you?", "Pleased to meet you", "Hello, nice to see you"], answer: "Nice to meet you too", imageUrl: "**https://cdn.pixabay.com/photo/2018/05/29/18/39/baby-3439404_1280.png**" },
+  { question: "How old are you?", choices: ["I am 12 years old", "I’m twelve years old today", "I turned 12 this year", "I will be 12 next year"], answer: "I am 12 years old", imageUrl: "**https://cdn.pixabay.com/photo/2020/07/21/11/48/numbers-5425672_1280.png**" },
+  { question: "What would you like to do in your free time?", choices: ["I like to play game", "I enjoy playing games sometimes", "I like to play outside after school", "I usually spend my free time resting"], answer: "I like to play game", imageUrl: "**https://cdn.pixabay.com/photo/2017/08/11/17/28/gamer-2632296_1280.png**" },
+  { question: "What kind of games do you like to play?", choices: ["I like to play Roblox", "I like to sleep in the morning", "I like to study all day", "I like to clean my room"], answer: "I like to play Roblox", imageUrl: "**https://cdn.pixabay.com/photo/2020/12/28/19/27/girl-5868285_1280.png**" },
+  { question: "What is the map that you like the most?", choices: ["I like Hunty Zombie", "I enjoy exploring other maps", "I like playing outdoors", "I prefer story games"], answer: "I like Hunty Zombie", imageUrl: "**https://cdn.pixabay.com/photo/2016/04/24/09/25/zombie-1349580_1280.png**" },
+  { question: "What is your hobby?", choices: ["My hobby is drawing", "I spend most time sleeping", "I like cleaning the room", "I enjoy eating snacks"], answer: "My hobby is drawing", imageUrl: "**https://cdn.pixabay.com/photo/2017/07/04/10/37/kid-2470530_1280.png**" },
+  { question: "Where are you from?", choices: ["I am from Thailand", "I am from Japan", "I am from USA", "I am from China"], answer: "I am from Thailand", imageUrl: "**https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Flag_of_Thailand.svg/1280px-Flag_of_Thailand.svg.png**" },
+  { question: "Which part of Thailand do you live in?", choices: ["I live in the middle part of Thailand Suphanburi", "I live in Bangkok", "I live in Chiang Mai", "I live in Phuket"], answer: "I live in the middle part of Thailand Suphanburi", imageUrl: "**https://cdn.pixabay.com/photo/2017/03/19/20/19/thailand-2157053_1280.jpg**" },
+  { question: "Where do you study?", choices: ["I study at Sa-Nguan Ying School", "I study at Bangkok School", "I study at Chiang Mai School", "I study at Phuket School"], answer: "I study at Sa-Nguan Ying School", imageUrl: "**https://cdn.pixabay.com/photo/2016/09/01/08/24/school-1635022_1280.png**" },
+  { question: "What is your favorite subject?", choices: ["My favorite subject is mathematics", "My favorite subject is English", "My favorite subject is science", "My favorite subject is art"], answer: "My favorite subject is mathematics", imageUrl: "**https://cdn.pixabay.com/photo/2017/07/31/11/24/math-2557762_1280.png**" },
+  { question: "Do you have brothers or sisters?", choices: ["Yes, I have one younger brother", "No, I don’t have any brothers or sisters", "Yes, I have two sisters", "Yes, I have one older brother"], answer: "Yes, I have one younger brother", imageUrl: "**https://cdn.pixabay.com/photo/2017/03/07/13/11/children-2123472_1280.png**" },
+  { question: "What is your favorite food?", choices: ["My favorite food is fried chicken", "My favorite food is pizza", "My favorite food is noodles", "My favorite food is salad"], answer: "My favorite food is fried chicken", imageUrl: "**https://cdn.pixabay.com/photo/2018/06/18/16/05/indian-food-3482749_1280.jpg**" },
+  { question: "Can I have your phone number?", choices: ["Sorry, I can’t give my phone number", "Yes, it is 0812345678", "Yes, it is 0912345678", "Yes, it is 0898765432"], answer: "Sorry, I can’t give my phone number", imageUrl: "**https://cdn.pixabay.com/photo/2016/11/29/05/45/call-1867623_1280.jpg**" },
+  { question: "How do you go to school?", choices: ["I go to school by school van", "I walk to school", "I ride a bicycle", "I take the train"], answer: "I go to school by school van", imageUrl: "**https://cdn.pixabay.com/photo/2016/03/31/18/25/school-bus-1294868_1280.png**" },
+  { question: "Do you have many friends in your school?", choices: ["Yes, I have many friends", "No, I have a few friends", "I have no friends", "I only have one friend"], answer: "Yes, I have many friends", imageUrl: "**https://cdn.pixabay.com/photo/2017/02/10/12/35/friends-2055615_1280.png**" },
+  { question: "What time do you wake up?", choices: ["I wake up at 6:30 in the morning", "I wake up around 7:00 a.m.", "I wake up at 5:00 every morning", "I usually wake up at 8:00"], answer: "I wake up at 6:30 in the morning", imageUrl: "**https://cdn.pixabay.com/photo/2017/08/29/00/39/alarm-clock-2690901_1280.png**" },
+  { question: "Do you feel sleepy in the morning?", choices: ["Yes, sometimes I feel sleepy", "No, I don’t feel sleepy", "I feel sleepy only on weekends", "I always feel very active"], answer: "No, I don’t feel sleepy", imageUrl: "**https://cdn.pixabay.com/photo/2018/04/18/18/18/sleeping-3331481_1280.png**" },
+  { question: "What do you do after you wake up?", choices: ["I brush my teeth and wash my face", "I eat breakfast right away", "I take a shower first", "I check my phone"], answer: "I brush my teeth and wash my face", imageUrl: "**https://cdn.pixabay.com/photo/2020/03/17/17/38/toothbrush-4941019_1280.png**" },
+  { question: "Do you take a shower in the morning?", choices: ["Yes, I take a shower", "No, I only take a shower at night", "I just wash my face", "Only when it’s hot"], answer: "Yes, I take a shower", imageUrl: "**https://cdn.pixabay.com/photo/2020/03/17/17/38/toothbrush-4941019_1280.png**" },
+  { question: "What clothes do you wear to school?", choices: ["I wear my school uniform", "I wear casual clothes", "I wear my sportswear", "I wear a jacket and jeans"], answer: "I wear my school uniform", imageUrl: "**https://cdn.pixabay.com/photo/2016/09/27/12/17/school-uniform-1774351_1280.png**" },
+  { question: "Do you eat breakfast every day?", choices: ["Yes, I always eat breakfast", "No, I sometimes skip breakfast", "I eat only on weekends", "I drink coffee instead"], answer: "Yes, I always eat breakfast", imageUrl: "**https://cdn.pixabay.com/photo/2017/01/05/11/49/bread-1955075_1280.png**" },
+  { question: "What do you usually eat for breakfast?", choices: ["I eat bread, eggs, and sometimes cereal", "I eat rice and chicken", "I eat noodles with soup", "I eat fruits and yogurt"], answer: "I eat bread, eggs, and sometimes cereal", imageUrl: "**https://cdn.pixabay.com/photo/2017/01/05/11/49/bread-1955075_1280.png**" },
+  { question: "Do you drink milk or juice in the morning?", choices: ["I drink milk", "I drink juice", "I drink tea", "I drink soda"], answer: "I drink milk", imageUrl: "**https://cdn.pixabay.com/photo/2017/01/05/13/21/milk-1955374_1280.png**" },
+  { question: "What do you put in your school bag?", choices: ["I put my books, pens, and homework in my bag", "I put my lunch and snacks", "I put my clothes and shoes", "I put my phone and earphones"], answer: "I put my books, pens, and homework in my bag", imageUrl: "**https://cdn.pixabay.com/photo/2017/06/10/07/20/backpack-2389656_1280.png**" },
+  { question: "What time do you go to school?", choices: ["I go to school at 6:20", "I go to school at 8:00", "I go to school at 6:45", "I go to school at 7:45"], answer: "I go to school at 6:20", imageUrl: "**https://cdn.pixabay.com/photo/2017/08/29/00/39/alarm-clock-2690901_1280.png**" },
+  { question: "how do you go to shcool?", choices: ["I go to school by school van", "I take the bus alone", "I ride my bicycle", "I take the train"], answer: "I go to school by school van", imageUrl: "**https://cdn.pixabay.com/photo/2016/03/31/18/25/school-bus-1294868_1280.png**" },
+  { question: "How do you feel when you arrive at school?", choices: ["I feel happy and ready to learn", "I feel tired and sleepy", "I feel hungry", "I feel bored"], answer: "I feel happy and ready to learn", imageUrl: "**https://cdn.pixabay.com/photo/2016/03/31/18/25/school-bus-1294868_1280.png**" }
+];
+
+let currentQuestion = 0;
+let score = 0;
+let answered = false;
+
+function loadQuestion() {
+  const container = document.getElementById("quiz-container");
+  container.innerHTML = "";
+  answered = false;
+
+  const q = quizData[currentQuestion];
+
+  // 🖼️ NEW: สร้าง div สำหรับรูปภาพประกอบ
+  if (q.imageUrl) {
+    const imageWrapperEl = document.createElement("div");
+    imageWrapperEl.className = "question-image-wrapper";
+    const imageEl = document.createElement("img");
+    imageEl.src = q.imageUrl;
+    imageEl.alt = "Question Image";
+    imageEl.className = "question-image";
+    imageWrapperEl.appendChild(imageEl);
+    container.appendChild(imageWrapperEl);
+  }
+
+  // ข้อความคำถาม
+  const questionTextEl = document.createElement("div");
+  questionTextEl.className = "question-text";
+  questionTextEl.innerText = `${currentQuestion + 1}. ${q.question}`;
+  container.appendChild(questionTextEl);
+
+  const choicesDiv = document.createElement("div");
+  choicesDiv.className = "choices";
+
+  const shuffledChoices = [...q.choices].sort(() => Math.random() - 0.5);
+
+  shuffledChoices.forEach(choice => {
+    const btn = document.createElement("button");
+    btn.innerText = choice;
+    btn.onclick = () => checkAnswer(choice, btn);
+    choicesDiv.appendChild(btn);
+  });
+
+  container.appendChild(choicesDiv);
+}
+
+function checkAnswer(choice, clickedButton) {
+  if (answered) return;
+
+  answered = true;
+  const result = document.getElementById("result");
+  const allButtons = clickedButton.parentElement.querySelectorAll('button');
+  const correctAnswer = quizData[currentQuestion].answer;
+
+  if (choice === correctAnswer) {
+    result.innerText = "✅ ถูกต้อง! เก่งมากค่ะ";
+    result.style.color = "#4CAF50";
+    clickedButton.classList.add('correct');
+    score++;
+  } else {
+    result.innerText = `❌ ผิดค่ะ คำตอบที่ถูกคือ: ${correctAnswer}`;
+    result.style.color = "#D32F2F";
+    clickedButton.classList.add('wrong');
+    
+    allButtons.forEach(btn => {
+      if (btn.innerText === correctAnswer) {
+        btn.classList.add('correct');
+      }
+    });
+  }
+  
+  allButtons.forEach(btn => btn.onclick = null);
+
+  currentQuestion++;
+  if (currentQuestion < quizData.length) {
+    setTimeout(() => {
+      result.innerText = "";
+      loadQuestion();
+    }, 2000);
+  } else {
+    setTimeout(() => {
+      document.getElementById("quiz-container").innerHTML = `<h2 style="text-align:center; color: #885D95;">จบควิซแล้วค่ะ!</h2>`;
+      result.innerText = "";
+      document.getElementById("score").innerText = `คะแนนของคุณ: ${score} / ${quizData.length}`;
+    }, 2000);
+  }
+}
+
+loadQuestion();
+</script>
+</body>
+</html>
